@@ -1,0 +1,4 @@
+Hello from Ngixs Static Server
+
+This file is begin server directly bt ngix
+
