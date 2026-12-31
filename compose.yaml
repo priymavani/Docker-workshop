@@ -1,0 +1,19 @@
+services:
+  app1:
+    build: .
+    environment:
+      MESSAGE: "Hello from App 1"
+  app2:
+    build: .
+    environment:
+      MESSAGE: "Hello from App 2"
+  proxy:
+    image: nginx
+    ports:
+      - "8080:80"
+    volumes:
+      - ./default.conf:/etc/nginx/conf.d/default.conf:ro
+      - ./static:/usr/share/nginx/static:ro
+    depends_on:
+      - app1
+      - app2
